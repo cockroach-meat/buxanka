@@ -1,0 +1,83 @@
+:root {
+    --car-body-width: 350px;
+    --car-body-height: 200px;
+    --car-front-width: 230px;
+    --car-front-window-width: calc(var(--car-front-width) - 20px);
+    --car-front-window-height: calc(var(--car-body-height) / 2 - 20px);
+
+    --car-body-background: #64622e;
+    --car-front-background: #57552C;
+    --car-front-window-background: #34b4eb;
+}
+
+@keyframes carmove {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(calc(100vw - var(--car-body-width) - var(--car-front-width) - 50px));
+    }
+}
+
+.car {
+    width: calc(var(--car-body-width) + var(--car-front-width));
+    height: var(--car-body-height);
+    animation: carmove 5s infinite ease-in-out;
+    position: absolute;
+}
+
+.car div {
+    display: inline-block;
+}
+
+.car-body {
+    background-color: var(--car-body-background);
+    width: var(--car-body-width);
+    height: var(--car-body-height);
+    clip-path: polygon(0 0, calc(var(--car-body-width) - 50px) 0, var(--car-body-width) calc(var(--car-body-height) / 2), var(--car-body-width) var(--car-body-height), 0 var(--car-body-height));
+}
+
+.car-front-part {
+    transform: translateX(-50px);
+    clip-path: polygon(0 0, calc(var(--car-front-width) - 50px) 0, var(--car-front-width) calc(var(--car-body-height) / 2), var(--car-front-width) var(--car-body-height), 50px var(--car-body-height), 50px calc(var(--car-body-height) / 2));
+    width: var(--car-front-width);
+    height: var(--car-body-height);
+    background-color: var(--car-front-background);
+}
+
+.car-front-window {
+    z-index: 1000;
+    position: absolute;
+    left: calc(var(--car-body-width) - 45px);
+    top: 10px;
+    width: var(--car-front-window-width);
+    height: var(--car-front-window-height);
+    clip-path: polygon(10px 0, 50px var(--car-front-window-height), var(--car-front-window-width) var(--car-front-window-height), calc(var(--car-front-window-width) - 40px) 0);
+    background-color: var(--car-front-window-background);
+}
+
+.car-wheels {
+    position: absolute;
+    left: 50px;
+    top: calc(var(--car-body-height) - 50px);
+    width: calc(var(--car-body-width));
+    height: 100px;
+    display: flex !important;
+    justify-content: space-between;
+}
+
+.car-wheel {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: black;
+}
+
+.car-back-wheel {
+    z-index: -999999;
+    position: relative;
+}
+
+.car-wheel-m100 {
+    transform: translateX(100px);
+}
